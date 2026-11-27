@@ -36,6 +36,9 @@ Vos notes restent sur votre téléphone, en fichiers Markdown lisibles, sans com
 - Plusieurs notes se partagent en fichiers `.md`.
 - Export de toutes les notes dans un dossier au choix, et import de fichiers `.md` ou `.txt`.
 
+**Paramètres**
+- Rangés en cinq onglets : *Général* (thème clair/sombre, taille du texte, tri, disposition), *Apparence* (style des notes, aperçu), *Fonctions* (options à activer), *Données* (sauvegarde, partage, export, import, rappels), *À propos*.
+
 **Personnaliser**
 - Thème clair, sombre ou automatique.
 - Taille du texte réglable de 80 à 160 %.
@@ -48,6 +51,40 @@ Vos notes restent sur votre téléphone, en fichiers Markdown lisibles, sans com
 | Post-it | Notes colorées légèrement inclinées, écriture manuscrite |
 | Tableau | Tableau noir ou vert avec cadre en bois, écriture à la craie (6 couleurs) |
 | Ardoise blanche | Cadre aluminium, écriture au feutre (6 couleurs) |
+| Parchemin japonais | Fond de papier washi (branche de cerisier, pins, montagnes au lavis), notes en rouleaux à baguettes de bois, gland et sceau rouges, encre de Chine (4 couleurs) |
+| Papyrus égyptien | Fond de papyrus avec frise de signes, notes en rouleaux aux bords déchirés avec œil peint, capitales espacées à l'encre (4 couleurs) |
+| Tablette tactile | Cadre noir, écran de verre sombre, contour et texte néon (4 couleurs de lueur) |
+| Papier kraft | Fond de papier kraft à fibres, notes en étiquettes cartonnées à couture pointillée et œillet, écriture au marqueur (4 couleurs d'encre) |
+| Cahier à lignes | Page quadrillée à lignes bleues et double marge rouge, notes écrites à la plume et soulignées (4 couleurs d'encre) |
+| Personnalisé | Thème entièrement réglable, voir ci-dessous |
+
+**À propos** : onglet « À propos » des paramètres, nom, version et logo de l'application (`app/src/main/res/drawable-nodpi/about_logo.jpg`, remplaçable par votre image).
+
+### Fonctions optionnelles
+
+*Paramètres > Fonctions optionnelles*. Tout est désactivé par défaut : chacun active ce dont il a besoin.
+
+| Fonction | Ce que ça change |
+|---|---|
+| Dossiers imbriqués | Création de sous-dossiers, navigation avec un bouton de retour, chemin affiché (`Courses › Marché`). Un dossier affiche aussi les notes de ses sous-dossiers et la recherche en tient compte. Supprimer un dossier fait remonter ses notes et sous-dossiers d'un niveau. |
+| Images dans les notes | Bouton « Image » dans la barre de mise en forme. L'image est copiée dans `files/attachments/` (réduite à 1600 px) et insérée en Markdown : `![image](attachments/<fichier>)`. Elle s'affiche dans l'aperçu. |
+| Sauvegarde automatique | Copie des notes en `.md` dans un dossier choisi (téléphone, carte SD, dossier d'une application de cloud), 3 secondes après chaque modification, plus un bouton « Sauvegarder maintenant ». Les images utilisées sont copiées dans un sous-dossier `attachments/`. Les notes supprimées dans l'application ne sont pas supprimées de la sauvegarde. |
+| Widget d'écran d'accueil | Facultatif, à ajouter depuis l'écran d'accueil du téléphone (appui long > Widgets > Notes). Liste les notes récentes (épinglées en premier), un appui ouvre la note, le bouton + en crée une. |
+
+Le partage et l'export de notes en `.md` ne contiennent pas les images : seule la sauvegarde automatique les copie.
+
+### Thème « Personnalisé »
+
+Un thème à part, qui ne reprend aucun des autres styles : on part d'une base neutre et on règle tout (*Paramètres > Apparence > Personnaliser mon thème*), avec un aperçu en direct.
+
+- **Fond de la page** : couleur, dégradé ou **votre image** de la galerie (avec réglage d'assombrissement).
+- **Cartes** : couleur et opacité, ou **votre image** avec voile sombre ; arrondi des coins, contour, ombre, légère inclinaison.
+- **Texte** : couleur, police (serif, sans-serif, manuscrite, machine), gras, majuscules, espacement, lueur néon.
+- Un bouton « Réinitialiser le thème » ramène les réglages à leur valeur d'origine.
+
+### Images personnalisées (tablette tactile)
+
+Dans *Paramètres > Apparence des notes*, avec le style « Tablette tactile », deux boutons « Choisir une image » permettent de remplacer le fond de page et l'image de chaque carte par une image de la galerie (JPG ou PNG, les PNG transparents sont acceptés). « Rétablir » ramène l'image d'origine. Les images choisies sont copiées dans le stockage privé de l'application (`files/custom/`).
 
 ## Vos données
 
@@ -82,7 +119,7 @@ Prérequis : Android Studio récent (Koala ou plus), JDK 17 (fourni avec Android
 
 1. Cloner le dépôt :
    ```bash
-   git clone https://github.com/<votre-compte>/Notes.git
+   git clone https://github.com/Renaf2/Notes.git
    ```
 2. Ouvrir le dossier dans Android Studio (*File > Open*) et attendre la fin de la synchronisation Gradle.
 3. Brancher un téléphone avec le débogage USB activé, ou lancer un émulateur, puis cliquer sur **Run**.
@@ -116,15 +153,23 @@ app/src/main/java/com/carnet/notes/
 ├── MainActivity.kt       Point d'entrée, thème, ouverture depuis une notification
 ├── NotesViewModel.kt     État de l'application : notes, dossiers, sélection, réglages
 ├── NoteStore.kt          Lecture et écriture des fichiers .md et des dossiers
-├── Settings.kt           Réglages (thème, tri, disposition, style) dans SharedPreferences
+├── Settings.kt           Réglages (thème, tri, disposition, style, fonctions optionnelles) dans SharedPreferences
 ├── Screens.kt            Accueil, éditeur, boîte de dialogue de rappel
 ├── SettingsScreen.kt     Écran des paramètres avec aperçu en direct
-├── HomeStyle.kt          Styles d'accueil : classique, post-it, tableau, ardoise
+├── CustomTheme.kt        Réglages et modèles du thème personnalisé
+├── ThemeEditorScreen.kt  Éditeur du thème personnalisé
+├── CustomImages.kt       Images choisies par l'utilisateur
+├── Attachments.kt        Images insérées dans les notes
+├── Backup.kt             Sauvegarde automatique vers un dossier choisi
+├── NotesWidget.kt        Widget d'écran d'accueil
+├── HomeStyle.kt          Styles d'accueil : classique, post-it, tableau, ardoise, parchemin, papyrus, tablette
 ├── Markdown.kt           Rendu Markdown pour l'aperçu
 ├── Reminders.kt          Alarmes, notifications, reprogrammation au démarrage
 ├── Share.kt              Partage de notes (texte ou fichiers .md)
 └── Theme.kt              Couleurs claires et sombres
 docs/                     Captures d'écran du README
+app/src/main/res/drawable-nodpi/  Fonds d'accueil (washi, papyrus, tablette), images originales
+app/src/main/res/layout/          Mise en page du widget
 ```
 
 ### Ajouter un style d'accueil
@@ -153,11 +198,10 @@ Autorisez les alarmes précises dans *Paramètres > Rappels*, et vérifiez que l
 
 ## Pistes d'évolution
 
-- Recherche dans les dossiers imbriqués
-- Pièces jointes et images
-- Sauvegarde automatique vers un dossier choisi
-- Widget d'écran d'accueil
-- Styles d'accueil supplémentaires (kraft, cahier à lignes)
+- Images et pièces jointes dans le partage et l'export `.md`
+- Dossiers imbriqués : déplacer un dossier dans un autre
+- Export et import d'un thème personnalisé sous forme de fichier
+- Polices de calligraphie embarquées (pinceau japonais, écriture égyptienne)
 
 ## Licence
 

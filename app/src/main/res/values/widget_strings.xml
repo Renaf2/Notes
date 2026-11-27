@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Vos notes récentes et un bouton pour en créer une.</string>
+    <string name="widget_empty">Aucune note</string>
+</resources>
